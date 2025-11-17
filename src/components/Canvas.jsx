@@ -3,7 +3,7 @@ import Node from './Node';
 import Edge from './Edge';
 import './Canvas.css';
 
-function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, onNodeSelect, onEdgeSelect, onNodeUpdate, tool, selectedShape, canvasBackground }) {
+function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, onNodeSelect, onEdgeSelect, onNodeUpdate, tool, selectedShape, canvasBackground, showGrid }) {
   const canvasRef = useRef(null);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -77,7 +77,19 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
 
   // Handle canvas click for node creation
   const handleCanvasClick = useCallback((e) => {
-    if (tool === 'node' && e.target === canvasRef.current) {
+    // Don't create node if clicking on a node element
+    if (e.target.closest('.node') || e.target.classList.contains('node')) {
+      return;
+    }
+    
+    // Check if click is on canvas background
+    const isCanvasClick = e.target === canvasRef.current || 
+                         e.target.id === 'canvas' ||
+                         (e.target.classList && e.target.classList.contains('canvas')) ||
+                         (e.target.tagName === 'svg' && !e.target.closest('.node'));
+    
+    if (tool === 'node' && isCanvasClick) {
+      e.stopPropagation();
       const rect = canvasRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left - pan.x) / zoom;
       const y = (e.clientY - rect.top - pan.y) / zoom;
@@ -91,14 +103,21 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
         text: 'New Node',
         color: '#4A90E2',
         borderColor: '#2E5C8A',
-        shape: selectedShape || 'rectangle'
+        borderWidth: 2,
+        shape: selectedShape || 'rectangle',
+        fontSize: 14,
+        fontFamily: 'Inter, system-ui, sans-serif',
+        fontColor: '#ffffff',
+        fontWeight: 'normal',
+        fontStyle: 'normal'
       };
       setNodes([...nodes, newNode]);
-    } else if (tool === 'select') {
+    } else if (tool === 'select' && isCanvasClick) {
+      // Only deselect if clicking on canvas background
       onNodeSelect(null);
       onEdgeSelect(null);
     }
-  }, [tool, pan, zoom, nodes, setNodes, onNodeSelect, onEdgeSelect]);
+  }, [tool, pan, zoom, nodes, setNodes, selectedShape, onNodeSelect, onEdgeSelect]);
 
   // Handle node drag
   const handleNodeDrag = useCallback((nodeId, newX, newY) => {
@@ -162,7 +181,7 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
       onClick={handleCanvasClick}
       style={{ 
         cursor: tool === 'pan' ? 'grab' : tool === 'node' ? 'crosshair' : tool === 'delete' ? 'not-allowed' : 'default',
-        backgroundColor: canvasBackground || '#ffffff'
+        backgroundColor: canvasBackground || '#1e1e1e'
       }}
     >
       <svg

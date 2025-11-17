@@ -5,6 +5,12 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
   const [nodeText, setNodeText] = useState('');
   const [nodeColor, setNodeColor] = useState('#4A90E2');
   const [nodeBorderColor, setNodeBorderColor] = useState('#2E5C8A');
+  const [nodeBorderWidth, setNodeBorderWidth] = useState(2);
+  const [fontSize, setFontSize] = useState(14);
+  const [fontFamily, setFontFamily] = useState('Inter, system-ui, sans-serif');
+  const [fontColor, setFontColor] = useState('#ffffff');
+  const [fontWeight, setFontWeight] = useState('normal');
+  const [fontStyle, setFontStyle] = useState('normal');
   const [edgeLabel, setEdgeLabel] = useState('');
 
   useEffect(() => {
@@ -12,6 +18,12 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
       setNodeText(selectedNode.text || '');
       setNodeColor(selectedNode.color || '#4A90E2');
       setNodeBorderColor(selectedNode.borderColor || '#2E5C8A');
+      setNodeBorderWidth(selectedNode.borderWidth || 2);
+      setFontSize(selectedNode.fontSize || 14);
+      setFontFamily(selectedNode.fontFamily || 'Inter, system-ui, sans-serif');
+      setFontColor(selectedNode.fontColor || '#ffffff');
+      setFontWeight(selectedNode.fontWeight || 'normal');
+      setFontStyle(selectedNode.fontStyle || 'normal');
     }
   }, [selectedNode]);
 
@@ -63,16 +75,16 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
             <div className="properties-color-input">
               <input
                 type="color"
-                value={canvasBackground || '#ffffff'}
+                value={canvasBackground || '#1e1e1e'}
                 onChange={(e) => onCanvasBackgroundChange && onCanvasBackgroundChange(e.target.value)}
                 className="properties-color-picker"
               />
               <input
                 type="text"
-                value={canvasBackground || '#ffffff'}
+                value={canvasBackground || '#1e1e1e'}
                 onChange={(e) => onCanvasBackgroundChange && onCanvasBackgroundChange(e.target.value)}
                 className="properties-color-text"
-                placeholder="#ffffff"
+                placeholder="#1e1e1e"
               />
             </div>
           </div>
@@ -150,6 +162,133 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
                   placeholder="#2E5C8A"
                 />
               </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Border Width</label>
+              <input
+                type="number"
+                className="properties-input"
+                value={nodeBorderWidth}
+                onChange={(e) => {
+                  const width = parseInt(e.target.value) || 0;
+                  setNodeBorderWidth(width);
+                  if (selectedNode) {
+                    onNodeUpdate(selectedNode.id, { borderWidth: width });
+                  }
+                }}
+                min="0"
+                max="20"
+              />
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Font Family</label>
+              <select
+                className="properties-input"
+                value={fontFamily}
+                onChange={(e) => {
+                  setFontFamily(e.target.value);
+                  if (selectedNode) {
+                    onNodeUpdate(selectedNode.id, { fontFamily: e.target.value });
+                  }
+                }}
+              >
+                <option value="Inter, system-ui, sans-serif">Inter</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="'Comic Sans MS', cursive">Comic Sans MS</option>
+              </select>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Font Size</label>
+              <input
+                type="number"
+                className="properties-input"
+                value={fontSize}
+                onChange={(e) => {
+                  const size = parseInt(e.target.value) || 12;
+                  setFontSize(size);
+                  if (selectedNode) {
+                    onNodeUpdate(selectedNode.id, { fontSize: size });
+                  }
+                }}
+                min="8"
+                max="72"
+              />
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Font Color</label>
+              <div className="properties-color-input">
+                <input
+                  type="color"
+                  value={fontColor}
+                  onChange={(e) => {
+                    setFontColor(e.target.value);
+                    if (selectedNode) {
+                      onNodeUpdate(selectedNode.id, { fontColor: e.target.value });
+                    }
+                  }}
+                  className="properties-color-picker"
+                />
+                <input
+                  type="text"
+                  value={fontColor}
+                  onChange={(e) => {
+                    setFontColor(e.target.value);
+                    if (selectedNode) {
+                      onNodeUpdate(selectedNode.id, { fontColor: e.target.value });
+                    }
+                  }}
+                  className="properties-color-text"
+                  placeholder="#ffffff"
+                />
+              </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Font Weight</label>
+              <select
+                className="properties-input"
+                value={fontWeight}
+                onChange={(e) => {
+                  setFontWeight(e.target.value);
+                  if (selectedNode) {
+                    onNodeUpdate(selectedNode.id, { fontWeight: e.target.value });
+                  }
+                }}
+              >
+                <option value="normal">Normal</option>
+                <option value="bold">Bold</option>
+                <option value="100">Thin</option>
+                <option value="300">Light</option>
+                <option value="500">Medium</option>
+                <option value="700">Bold</option>
+                <option value="900">Black</option>
+              </select>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Font Style</label>
+              <select
+                className="properties-input"
+                value={fontStyle}
+                onChange={(e) => {
+                  setFontStyle(e.target.value);
+                  if (selectedNode) {
+                    onNodeUpdate(selectedNode.id, { fontStyle: e.target.value });
+                  }
+                }}
+              >
+                <option value="normal">Normal</option>
+                <option value="italic">Italic</option>
+                <option value="oblique">Oblique</option>
+              </select>
             </div>
 
             <div className="properties-group">

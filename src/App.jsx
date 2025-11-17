@@ -11,7 +11,8 @@ function App() {
   const [edges, setEdges] = useState([]);
   const [tool, setTool] = useState('select'); // select, node, edge, delete
   const [selectedShape, setSelectedShape] = useState('rectangle'); // rectangle, circle, diamond, rounded
-  const [canvasBackground, setCanvasBackground] = useState('#ffffff');
+  const [canvasBackground, setCanvasBackground] = useState('#1e1e1e');
+  const [showGrid, setShowGrid] = useState(false);
 
   const { handleSave, handleLoad, handleExport } = useFileOperations(
     nodes,
@@ -96,6 +97,8 @@ function App() {
         onSave={() => handleSave()}
         onLoad={() => handleLoad()}
         onExport={handleExport}
+        showGrid={showGrid}
+        onToggleGrid={() => setShowGrid(!showGrid)}
       />
       <div className="app-content">
         <Canvas
@@ -111,6 +114,7 @@ function App() {
           tool={tool}
           selectedShape={selectedShape}
           canvasBackground={canvasBackground}
+          showGrid={showGrid}
         />
         <PropertiesPanel
           selectedNode={selectedNode}

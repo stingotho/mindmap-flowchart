@@ -1,7 +1,7 @@
 .properties-panel {
   width: 280px;
-  background: white;
-  border-left: 1px solid #e0e0e0;
+  background: #2a2a2a;
+  border-left: 1px solid #3a3a3a;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -9,11 +9,11 @@
 
 .properties-header {
   padding: 16px;
-  background: #f8f9fa;
-  border-bottom: 1px solid #e0e0e0;
-  font-weight: 600;
-  font-size: 14px;
-  color: #2c3e50;
+  background: #252525;
+  border-bottom: 1px solid #3a3a3a;
+  font-weight: 500;
+  font-size: 13px;
+  color: #e0e0e0;
 }
 
 .properties-content {
@@ -24,7 +24,7 @@
 .properties-empty {
   padding: 40px 20px;
   text-align: center;
-  color: #95a5a6;
+  color: #888;
 }
 
 .properties-empty p {
@@ -33,7 +33,7 @@
 
 .properties-hint {
   font-size: 12px;
-  color: #bdc3c7;
+  color: #666;
 }
 
 .properties-group {
@@ -42,9 +42,9 @@
 
 .properties-label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #34495e;
+  font-size: 11px;
+  font-weight: 500;
+  color: #aaa;
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -53,15 +53,23 @@
 .properties-input {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
-  transition: border-color 0.2s;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #1e1e1e;
+  color: #e0e0e0;
+  transition: all 0.15s ease;
 }
 
 .properties-input:focus {
   outline: none;
-  border-color: #4A90E2;
+  border-color: #555;
+  background: #252525;
+}
+
+.properties-input option {
+  background: #2a2a2a;
+  color: #e0e0e0;
 }
 
 .properties-color-input {
@@ -73,23 +81,27 @@
 .properties-color-picker {
   width: 50px;
   height: 40px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
   cursor: pointer;
+  background: #1e1e1e;
 }
 
 .properties-color-text {
   flex: 1;
   padding: 8px 12px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 14px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-size: 13px;
   font-family: monospace;
+  background: #1e1e1e;
+  color: #e0e0e0;
 }
 
 .properties-color-text:focus {
   outline: none;
-  border-color: #4A90E2;
+  border-color: #555;
+  background: #252525;
 }
 
 .properties-position {
@@ -106,20 +118,23 @@
 
 .properties-position-item span {
   font-size: 12px;
-  color: #7f8c8d;
+  color: #888;
   min-width: 20px;
 }
 
 .properties-input-small {
   flex: 1;
   padding: 6px 8px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
   font-size: 13px;
+  background: #1e1e1e;
+  color: #e0e0e0;
 }
 
 .properties-input-small:focus {
   outline: none;
-  border-color: #4A90E2;
+  border-color: #555;
+  background: #252525;
 }
 

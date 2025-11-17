@@ -113,7 +113,9 @@ function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUp
       width: `${node.width}px`,
       height: `${node.height}px`,
       backgroundColor: node.color || '#4A90E2',
-      borderColor: node.borderColor || '#2E5C8A'
+      borderColor: node.borderColor || '#2E5C8A',
+      borderWidth: `${node.borderWidth || 2}px`,
+      borderStyle: 'solid'
     };
 
     switch (nodeShape) {
@@ -166,14 +168,26 @@ function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUp
             height: '100%',
             border: 'none',
             background: 'transparent',
-            color: 'white',
-            fontSize: '14px',
+            color: node.fontColor || '#ffffff',
+            fontSize: `${node.fontSize || 14}px`,
+            fontFamily: node.fontFamily || 'Inter, system-ui, sans-serif',
+            fontWeight: node.fontWeight || 'normal',
+            fontStyle: node.fontStyle || 'normal',
             textAlign: 'center',
-            outline: '2px solid #fff'
+            outline: '2px solid rgba(255, 255, 255, 0.3)'
           }}
         />
       ) : (
-        <div className={`node-text ${nodeShape === 'diamond' ? 'node-text-diamond' : ''}`}>
+        <div 
+          className={`node-text ${nodeShape === 'diamond' ? 'node-text-diamond' : ''}`}
+          style={{
+            color: node.fontColor || '#ffffff',
+            fontSize: `${node.fontSize || 14}px`,
+            fontFamily: node.fontFamily || 'Inter, system-ui, sans-serif',
+            fontWeight: node.fontWeight || 'normal',
+            fontStyle: node.fontStyle || 'normal'
+          }}
+        >
           {node.text}
         </div>
       )}

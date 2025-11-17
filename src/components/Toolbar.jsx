@@ -1,7 +1,7 @@
 import React from 'react';
 import './Toolbar.css';
 
-function Toolbar({ tool, onToolChange, selectedShape, onShapeChange, onSave, onLoad, onExport }) {
+function Toolbar({ tool, onToolChange, selectedShape, onShapeChange, onSave, onLoad, onExport, showGrid, onToggleGrid }) {
   const tools = [
     { id: 'select', label: 'Select', icon: '↖' },
     { id: 'node', label: 'Add Node', icon: '○' },
@@ -57,6 +57,22 @@ function Toolbar({ tool, onToolChange, selectedShape, onShapeChange, onSave, onL
           </div>
         </>
       )}
+
+      <div className="toolbar-divider"></div>
+
+      <div className="toolbar-section">
+        <div className="toolbar-title">View</div>
+        <div className="toolbar-buttons">
+          <button
+            className={`toolbar-button ${showGrid ? 'active' : ''}`}
+            onClick={onToggleGrid}
+            title="Toggle Grid"
+          >
+            <span className="toolbar-icon">⊞</span>
+            <span className="toolbar-label">Grid</span>
+          </button>
+        </div>
+      </div>
 
       <div className="toolbar-divider"></div>
 
