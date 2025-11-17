@@ -1,0 +1,36 @@
+.node {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: move;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+  user-select: none;
+}
+
+.node:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.node-selected {
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+  border-width: 3px;
+}
+
+.node-text {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px;
+  text-align: center;
+  word-wrap: break-word;
+  overflow: hidden;
+}
+
+.node-input {
+  font-family: inherit;
+}
+

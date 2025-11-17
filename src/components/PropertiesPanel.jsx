@@ -1,0 +1,217 @@
+import React, { useState, useEffect } from 'react';
+import './PropertiesPanel.css';
+
+function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdate }) {
+  const [nodeText, setNodeText] = useState('');
+  const [nodeColor, setNodeColor] = useState('#4A90E2');
+  const [nodeBorderColor, setNodeBorderColor] = useState('#2E5C8A');
+  const [edgeLabel, setEdgeLabel] = useState('');
+
+  useEffect(() => {
+    if (selectedNode) {
+      setNodeText(selectedNode.text || '');
+      setNodeColor(selectedNode.color || '#4A90E2');
+      setNodeBorderColor(selectedNode.borderColor || '#2E5C8A');
+    }
+  }, [selectedNode]);
+
+  useEffect(() => {
+    if (selectedEdge) {
+      setEdgeLabel(selectedEdge.label || '');
+    }
+  }, [selectedEdge]);
+
+  const handleNodeTextChange = (e) => {
+    const newText = e.target.value;
+    setNodeText(newText);
+    if (selectedNode) {
+      onNodeUpdate(selectedNode.id, { text: newText });
+    }
+  };
+
+  const handleNodeColorChange = (e) => {
+    const newColor = e.target.value;
+    setNodeColor(newColor);
+    if (selectedNode) {
+      onNodeUpdate(selectedNode.id, { color: newColor });
+    }
+  };
+
+  const handleNodeBorderColorChange = (e) => {
+    const newColor = e.target.value;
+    setNodeBorderColor(newColor);
+    if (selectedNode) {
+      onNodeUpdate(selectedNode.id, { borderColor: newColor });
+    }
+  };
+
+  const handleEdgeLabelChange = (e) => {
+    const newLabel = e.target.value;
+    setEdgeLabel(newLabel);
+    if (selectedEdge) {
+      onEdgeUpdate(selectedEdge.id, { label: newLabel });
+    }
+  };
+
+  if (!selectedNode && !selectedEdge) {
+    return (
+      <div className="properties-panel">
+        <div className="properties-header">Properties</div>
+        <div className="properties-empty">
+          <p>No selection</p>
+          <p className="properties-hint">Select a node or edge to edit properties</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="properties-panel">
+      <div className="properties-header">
+        {selectedNode ? 'Node Properties' : 'Edge Properties'}
+      </div>
+      <div className="properties-content">
+        {selectedNode && (
+          <>
+            <div className="properties-group">
+              <label className="properties-label">Text</label>
+              <input
+                type="text"
+                className="properties-input"
+                value={nodeText}
+                onChange={handleNodeTextChange}
+                placeholder="Node text"
+              />
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Background Color</label>
+              <div className="properties-color-input">
+                <input
+                  type="color"
+                  value={nodeColor}
+                  onChange={handleNodeColorChange}
+                  className="properties-color-picker"
+                />
+                <input
+                  type="text"
+                  value={nodeColor}
+                  onChange={(e) => {
+                    setNodeColor(e.target.value);
+                    if (selectedNode) {
+                      onNodeUpdate(selectedNode.id, { color: e.target.value });
+                    }
+                  }}
+                  className="properties-color-text"
+                  placeholder="#4A90E2"
+                />
+              </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Border Color</label>
+              <div className="properties-color-input">
+                <input
+                  type="color"
+                  value={nodeBorderColor}
+                  onChange={handleNodeBorderColorChange}
+                  className="properties-color-picker"
+                />
+                <input
+                  type="text"
+                  value={nodeBorderColor}
+                  onChange={(e) => {
+                    setNodeBorderColor(e.target.value);
+                    if (selectedNode) {
+                      onNodeUpdate(selectedNode.id, { borderColor: e.target.value });
+                    }
+                  }}
+                  className="properties-color-text"
+                  placeholder="#2E5C8A"
+                />
+              </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Position</label>
+              <div className="properties-position">
+                <div className="properties-position-item">
+                  <span>X:</span>
+                  <input
+                    type="number"
+                    value={Math.round(selectedNode.x)}
+                    onChange={(e) => {
+                      const x = parseInt(e.target.value) || 0;
+                      onNodeUpdate(selectedNode.id, { x });
+                    }}
+                    className="properties-input-small"
+                  />
+                </div>
+                <div className="properties-position-item">
+                  <span>Y:</span>
+                  <input
+                    type="number"
+                    value={Math.round(selectedNode.y)}
+                    onChange={(e) => {
+                      const y = parseInt(e.target.value) || 0;
+                      onNodeUpdate(selectedNode.id, { y });
+                    }}
+                    className="properties-input-small"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Size</label>
+              <div className="properties-position">
+                <div className="properties-position-item">
+                  <span>W:</span>
+                  <input
+                    type="number"
+                    value={selectedNode.width}
+                    onChange={(e) => {
+                      const width = parseInt(e.target.value) || 100;
+                      onNodeUpdate(selectedNode.id, { width });
+                    }}
+                    className="properties-input-small"
+                    min="50"
+                  />
+                </div>
+                <div className="properties-position-item">
+                  <span>H:</span>
+                  <input
+                    type="number"
+                    value={selectedNode.height}
+                    onChange={(e) => {
+                      const height = parseInt(e.target.value) || 50;
+                      onNodeUpdate(selectedNode.id, { height });
+                    }}
+                    className="properties-input-small"
+                    min="30"
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {selectedEdge && (
+          <div className="properties-group">
+            <label className="properties-label">Label</label>
+            <input
+              type="text"
+              className="properties-input"
+              value={edgeLabel}
+              onChange={handleEdgeLabelChange}
+              placeholder="Edge label (optional)"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default PropertiesPanel;
+
