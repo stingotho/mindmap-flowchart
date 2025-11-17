@@ -10,12 +10,16 @@ function App() {
   const [nodes, setNodes] = useState([]);
   const [edges, setEdges] = useState([]);
   const [tool, setTool] = useState('select'); // select, node, edge, delete
+  const [selectedShape, setSelectedShape] = useState('rectangle'); // rectangle, circle, diamond, rounded
+  const [canvasBackground, setCanvasBackground] = useState('#ffffff');
 
   const { handleSave, handleLoad, handleExport } = useFileOperations(
     nodes,
     edges,
     setNodes,
-    setEdges
+    setEdges,
+    canvasBackground,
+    setCanvasBackground
   );
 
   useEffect(() => {
@@ -33,7 +37,18 @@ function App() {
       });
 
       window.electronAPI.onFileOpened((event, { data, filePath }) => {
-        handleLoad(data);
+        try {
+          const parsed = JSON.parse(data);
+          if (parsed.nodes && parsed.edges) {
+            setNodes(parsed.nodes);
+            setEdges(parsed.edges);
+            if (parsed.canvasBackground) {
+              setCanvasBackground(parsed.canvasBackground);
+            }
+          }
+        } catch (error) {
+          console.error('Error loading file:', error);
+        }
       });
 
       window.electronAPI.onMenuExport((event, format) => {
@@ -76,6 +91,8 @@ function App() {
       <Toolbar 
         tool={tool} 
         onToolChange={setTool}
+        selectedShape={selectedShape}
+        onShapeChange={setSelectedShape}
         onSave={() => handleSave()}
         onLoad={() => handleLoad()}
         onExport={handleExport}
@@ -92,12 +109,16 @@ function App() {
           onEdgeSelect={handleEdgeSelect}
           onNodeUpdate={handleNodeUpdate}
           tool={tool}
+          selectedShape={selectedShape}
+          canvasBackground={canvasBackground}
         />
         <PropertiesPanel
           selectedNode={selectedNode}
           selectedEdge={selectedEdge}
           onNodeUpdate={handleNodeUpdate}
           onEdgeUpdate={handleEdgeUpdate}
+          canvasBackground={canvasBackground}
+          onCanvasBackgroundChange={setCanvasBackground}
         />
       </div>
     </div>

@@ -1,13 +1,20 @@
 import React from 'react';
 import './Toolbar.css';
 
-function Toolbar({ tool, onToolChange, onSave, onLoad, onExport }) {
+function Toolbar({ tool, onToolChange, selectedShape, onShapeChange, onSave, onLoad, onExport }) {
   const tools = [
     { id: 'select', label: 'Select', icon: '↖' },
     { id: 'node', label: 'Add Node', icon: '○' },
     { id: 'edge', label: 'Add Edge', icon: '→' },
     { id: 'pan', label: 'Pan', icon: '✋' },
     { id: 'delete', label: 'Delete', icon: '🗑' }
+  ];
+
+  const shapes = [
+    { id: 'rectangle', label: 'Rectangle', icon: '▭' },
+    { id: 'circle', label: 'Circle', icon: '○' },
+    { id: 'diamond', label: 'Diamond', icon: '◇' },
+    { id: 'rounded', label: 'Rounded', icon: '▢' }
   ];
 
   return (
@@ -28,6 +35,28 @@ function Toolbar({ tool, onToolChange, onSave, onLoad, onExport }) {
           ))}
         </div>
       </div>
+
+      {tool === 'node' && (
+        <>
+          <div className="toolbar-divider"></div>
+          <div className="toolbar-section">
+            <div className="toolbar-title">Shapes</div>
+            <div className="toolbar-buttons">
+              {shapes.map(s => (
+                <button
+                  key={s.id}
+                  className={`toolbar-button ${selectedShape === s.id ? 'active' : ''}`}
+                  onClick={() => onShapeChange(s.id)}
+                  title={s.label}
+                >
+                  <span className="toolbar-icon">{s.icon}</span>
+                  <span className="toolbar-label">{s.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
 
       <div className="toolbar-divider"></div>
 

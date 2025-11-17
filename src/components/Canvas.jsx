@@ -3,7 +3,7 @@ import Node from './Node';
 import Edge from './Edge';
 import './Canvas.css';
 
-function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, onNodeSelect, onEdgeSelect, onNodeUpdate, tool }) {
+function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, onNodeSelect, onEdgeSelect, onNodeUpdate, tool, selectedShape, canvasBackground }) {
   const canvasRef = useRef(null);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -90,7 +90,8 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
         height: 50,
         text: 'New Node',
         color: '#4A90E2',
-        borderColor: '#2E5C8A'
+        borderColor: '#2E5C8A',
+        shape: selectedShape || 'rectangle'
       };
       setNodes([...nodes, newNode]);
     } else if (tool === 'select') {
@@ -159,7 +160,10 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
       onMouseUp={handleMouseUp}
       onWheel={handleWheel}
       onClick={handleCanvasClick}
-      style={{ cursor: tool === 'pan' ? 'grab' : tool === 'node' ? 'crosshair' : tool === 'delete' ? 'not-allowed' : 'default' }}
+      style={{ 
+        cursor: tool === 'pan' ? 'grab' : tool === 'node' ? 'crosshair' : tool === 'delete' ? 'not-allowed' : 'default',
+        backgroundColor: canvasBackground || '#ffffff'
+      }}
     >
       <svg
         className="canvas-svg"
@@ -235,6 +239,7 @@ function Canvas({ nodes, edges, setNodes, setEdges, selectedNode, selectedEdge, 
             tool={tool}
             pan={pan}
             zoom={zoom}
+            shape={node.shape || 'rectangle'}
           />
         ))}
       </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './PropertiesPanel.css';
 
-function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdate }) {
+function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdate, canvasBackground, onCanvasBackgroundChange }) {
   const [nodeText, setNodeText] = useState('');
   const [nodeColor, setNodeColor] = useState('#4A90E2');
   const [nodeBorderColor, setNodeBorderColor] = useState('#2E5C8A');
@@ -57,9 +57,29 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
     return (
       <div className="properties-panel">
         <div className="properties-header">Properties</div>
-        <div className="properties-empty">
-          <p>No selection</p>
-          <p className="properties-hint">Select a node or edge to edit properties</p>
+        <div className="properties-content">
+          <div className="properties-group">
+            <label className="properties-label">Canvas Background</label>
+            <div className="properties-color-input">
+              <input
+                type="color"
+                value={canvasBackground || '#ffffff'}
+                onChange={(e) => onCanvasBackgroundChange && onCanvasBackgroundChange(e.target.value)}
+                className="properties-color-picker"
+              />
+              <input
+                type="text"
+                value={canvasBackground || '#ffffff'}
+                onChange={(e) => onCanvasBackgroundChange && onCanvasBackgroundChange(e.target.value)}
+                className="properties-color-text"
+                placeholder="#ffffff"
+              />
+            </div>
+          </div>
+          <div className="properties-empty">
+            <p>No selection</p>
+            <p className="properties-hint">Select a node or edge to edit properties</p>
+          </div>
         </div>
       </div>
     );
@@ -160,6 +180,20 @@ function PropertiesPanel({ selectedNode, selectedEdge, onNodeUpdate, onEdgeUpdat
                   />
                 </div>
               </div>
+            </div>
+
+            <div className="properties-group">
+              <label className="properties-label">Shape</label>
+              <select
+                className="properties-input"
+                value={selectedNode.shape || 'rectangle'}
+                onChange={(e) => onNodeUpdate(selectedNode.id, { shape: e.target.value })}
+              >
+                <option value="rectangle">Rectangle</option>
+                <option value="circle">Circle</option>
+                <option value="diamond">Diamond</option>
+                <option value="rounded">Rounded Rectangle</option>
+              </select>
             </div>
 
             <div className="properties-group">

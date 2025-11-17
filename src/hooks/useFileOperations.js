@@ -1,13 +1,13 @@
 import { useCallback } from 'react';
 
-export function useFileOperations(nodes, edges, setNodes, setEdges) {
+export function useFileOperations(nodes, edges, setNodes, setEdges, canvasBackground, setCanvasBackground) {
   const handleSave = useCallback(async (filePath = null) => {
     if (!window.electronAPI) {
       console.error('Electron API not available');
       return;
     }
 
-    const data = JSON.stringify({ nodes, edges }, null, 2);
+    const data = JSON.stringify({ nodes, edges, canvasBackground }, null, 2);
 
     try {
       let targetPath = filePath;
@@ -35,7 +35,7 @@ export function useFileOperations(nodes, edges, setNodes, setEdges) {
       console.error('Error saving file:', error);
       alert(`Error saving file: ${error.message}`);
     }
-  }, [nodes, edges]);
+  }, [nodes, edges, canvasBackground]);
 
   const handleLoad = useCallback(async (data = null) => {
     if (!window.electronAPI) {
@@ -47,15 +47,33 @@ export function useFileOperations(nodes, edges, setNodes, setEdges) {
       let fileData = data;
 
       if (!fileData) {
-        // This would need to be handled via menu or dialog
-        // For now, we'll rely on the menu handler
-        return;
+        // Open file dialog
+        const result = await window.electronAPI.showOpenDialog({
+          properties: ['openFile'],
+          filters: [
+            { name: 'Mindmap Files', extensions: ['mmf'] },
+            { name: 'All Files', extensions: ['*'] }
+          ]
+        });
+        
+        if (result.canceled || !result.filePaths || result.filePaths.length === 0) return;
+        
+        // Read the file
+        const readResult = await window.electronAPI.readFile(result.filePaths[0]);
+        if (!readResult.success) {
+          alert(`Failed to read file: ${readResult.error}`);
+          return;
+        }
+        fileData = readResult.data;
       }
 
       const parsed = JSON.parse(fileData);
       if (parsed.nodes && parsed.edges) {
         setNodes(parsed.nodes);
         setEdges(parsed.edges);
+        if (parsed.canvasBackground && setCanvasBackground) {
+          setCanvasBackground(parsed.canvasBackground);
+        }
       } else {
         throw new Error('Invalid file format');
       }
@@ -63,7 +81,7 @@ export function useFileOperations(nodes, edges, setNodes, setEdges) {
       console.error('Error loading file:', error);
       alert(`Error loading file: ${error.message}`);
     }
-  }, [setNodes, setEdges]);
+  }, [setNodes, setEdges, setCanvasBackground]);
 
   const handleExport = useCallback(async (format) => {
     if (!window.electronAPI) {

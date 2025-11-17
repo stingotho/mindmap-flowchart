@@ -7,7 +7,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   saveFile: (filePath, data) => ipcRenderer.invoke('save-file', filePath, data),
   exportFile: (filePath, data, format) => ipcRenderer.invoke('export-file', filePath, data, format),
   showSaveDialog: (options) => ipcRenderer.invoke('show-save-dialog', options),
+  showOpenDialog: (options) => ipcRenderer.invoke('show-open-dialog', options),
   showExportDialog: (format) => ipcRenderer.invoke('show-export-dialog', format),
+  readFile: (filePath) => ipcRenderer.invoke('read-file', filePath),
 
   // Menu events
   onMenuNewFile: (callback) => ipcRenderer.on('menu-new-file', callback),

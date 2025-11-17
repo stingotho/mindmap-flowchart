@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './Node.css';
 
-function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUpdate, tool, pan, zoom }) {
+function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUpdate, tool, pan, zoom, shape }) {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const [isEditing, setIsEditing] = useState(false);
@@ -105,18 +105,50 @@ function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUp
     }
   };
 
+  const nodeShape = shape || node.shape || 'rectangle';
+  const getShapeStyle = () => {
+    const baseStyle = {
+      left: `${node.x}px`,
+      top: `${node.y}px`,
+      width: `${node.width}px`,
+      height: `${node.height}px`,
+      backgroundColor: node.color || '#4A90E2',
+      borderColor: node.borderColor || '#2E5C8A'
+    };
+
+    switch (nodeShape) {
+      case 'circle':
+        return {
+          ...baseStyle,
+          borderRadius: '50%',
+          width: `${Math.max(node.width, node.height)}px`,
+          height: `${Math.max(node.width, node.height)}px`
+        };
+      case 'diamond':
+        return {
+          ...baseStyle,
+          borderRadius: '0',
+          transform: 'rotate(45deg)',
+          transformOrigin: 'center'
+        };
+      case 'rounded':
+        return {
+          ...baseStyle,
+          borderRadius: '20px'
+        };
+      default: // rectangle
+        return {
+          ...baseStyle,
+          borderRadius: '8px'
+        };
+    }
+  };
+
   return (
     <div
       ref={nodeRef}
-      className={`node ${selected ? 'node-selected' : ''}`}
-      style={{
-        left: `${node.x}px`,
-        top: `${node.y}px`,
-        width: `${node.width}px`,
-        height: `${node.height}px`,
-        backgroundColor: node.color || '#4A90E2',
-        borderColor: node.borderColor || '#2E5C8A'
-      }}
+      className={`node node-${nodeShape} ${selected ? 'node-selected' : ''}`}
+      style={getShapeStyle()}
       onMouseDown={handleMouseDown}
       onDoubleClick={handleDoubleClick}
     >
@@ -141,7 +173,9 @@ function Node({ node, selected, onSelect, onDrag, onConnectStart, onDelete, onUp
           }}
         />
       ) : (
-        <div className="node-text">{node.text}</div>
+        <div className={`node-text ${nodeShape === 'diamond' ? 'node-text-diamond' : ''}`}>
+          {node.text}
+        </div>
       )}
     </div>
   );

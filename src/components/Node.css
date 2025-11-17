@@ -34,3 +34,20 @@
   font-family: inherit;
 }
 
+.node-circle {
+  border-radius: 50% !important;
+}
+
+.node-diamond {
+  transform: rotate(45deg);
+  transform-origin: center;
+}
+
+.node-diamond .node-text-diamond {
+  transform: rotate(-45deg);
+}
+
+.node-rounded {
+  border-radius: 20px !important;
+}
+

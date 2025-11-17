@@ -225,6 +225,20 @@ ipcMain.handle('show-save-dialog', async (event, options) => {
   return result;
 });
 
+ipcMain.handle('show-open-dialog', async (event, options) => {
+  const result = await dialog.showOpenDialog(mainWindow, options);
+  return result;
+});
+
+ipcMain.handle('read-file', async (event, filePath) => {
+  try {
+    const data = await fs.readFile(filePath, 'utf-8');
+    return { success: true, data };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
 ipcMain.handle('show-export-dialog', async (event, format) => {
   const filters = {
     png: [{ name: 'PNG Images', extensions: ['png'] }],
